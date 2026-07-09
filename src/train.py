@@ -1,18 +1,19 @@
-from sklearn.metrics import (
-    mean_absolute_error,
-    mean_squared_error,
-    r2_score
-)
 import math
+
 import joblib
 import pandas as pd
 from preprocess import preprocess_data
-from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
-df=pd.read_csv("data/students.csv")
-df=preprocess_data(df)
-X=df.drop(columns=["ExamScore"])
-y=df["ExamScore"]
+from sklearn.metrics import (
+    mean_absolute_error,
+    mean_squared_error,
+    r2_score,
+)
+from sklearn.model_selection import train_test_split
+df = pd.read_csv("data/students.csv")
+df = preprocess_data(df)
+X = df.drop(columns=["ExamScore"])
+y = df["ExamScore"]
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -28,6 +29,7 @@ results = pd.DataFrame({
     "Predicted": predictions
 })
 
+print("\nPrediction Results")
 print(results)
 
 mae = mean_absolute_error(y_test, predictions)
