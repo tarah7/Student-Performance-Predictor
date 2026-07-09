@@ -4,6 +4,7 @@ from sklearn.metrics import (
     r2_score
 )
 import math
+import joblib
 import pandas as pd
 from preprocess import preprocess_data
 from sklearn.model_selection import train_test_split
@@ -20,6 +21,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 model = LinearRegression()
 model.fit(X_train, y_train)
+joblib.dump(model, "models/model.pkl")
 predictions = model.predict(X_test)
 results = pd.DataFrame({
     "Actual": y_test,
