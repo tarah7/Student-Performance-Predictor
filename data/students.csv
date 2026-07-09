@@ -1,0 +1,11 @@
+StudyHours,SleepHours,Attendance,PreviousMarks,AssignmentsCompleted,InternetUsage,ExtraActivities,MotivationLevel,ExamScore
+2,5,70,55,3,7,Yes,Low,48
+3,6,75,60,4,6,No,Medium,55
+4,7,80,68,5,5,Yes,High,66
+5,7,85,72,6,4,No,High,74
+6,8,90,78,7,3,Yes,High,83
+7,8,92,81,8,2,No,High,87
+8,7,95,88,9,2,Yes,High,94
+5,6,82,70,5,5,No,Medium,72
+4,5,78,65,4,6,Yes,Medium,63
+9,8,98,92,10,1,No,High,98
