@@ -64,7 +64,7 @@ student_predictor/
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+https://github.com/tarah7/Student-Performance-Predictor.git
 ```
 
 Move into the project directory:
