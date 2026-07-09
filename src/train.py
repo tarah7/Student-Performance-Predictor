@@ -1,16 +1,15 @@
+from sklearn.metrics import (
+    mean_absolute_error,
+    mean_squared_error,
+    r2_score
+)
+import math
 import pandas as pd
+from preprocess import preprocess_data
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 df=pd.read_csv("data/students.csv")
-df["ExtraActivities"]=df["ExtraActivities"].map({
-    "Yes":1,
-    "No":0
-})
-df["MotivationLevel"]=df["MotivationLevel"].map({
-    "Low":0,
-    "Medium":1,
-    "High":2
-})
+df=preprocess_data(df)
 X=df.drop(columns=["ExamScore"])
 y=df["ExamScore"]
 X_train, X_test, y_train, y_test = train_test_split(
@@ -22,4 +21,22 @@ X_train, X_test, y_train, y_test = train_test_split(
 model = LinearRegression()
 model.fit(X_train, y_train)
 predictions = model.predict(X_test)
-print(y_test)
+results = pd.DataFrame({
+    "Actual": y_test,
+    "Predicted": predictions
+})
+
+print(results)
+
+mae = mean_absolute_error(y_test, predictions)
+
+print("MAE:", mae)
+mse = mean_squared_error(y_test, predictions)
+
+print("MSE:", mse)
+r2 = r2_score(y_test, predictions)
+
+print("R2:", r2)
+rmse = math.sqrt(mse)
+
+print("RMSE:", rmse)
