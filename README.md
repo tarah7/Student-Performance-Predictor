@@ -117,6 +117,6 @@ Linear Regression achieved the best overall performance on this dataset and was 
 
 ---
 
-## 👩‍💻 Author
+## 👩‍💻 purpose
 
 Developed as a machine learning learning project using Python and Scikit-learn.
